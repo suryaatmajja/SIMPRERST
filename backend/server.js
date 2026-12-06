@@ -49,7 +49,7 @@ app.get("/api/health/db", async (req, res) => {
   }
 });
 
-// Autentikasi (tidak membutuhkan token untuk login)
+// Autentikasi
 app.use("/api/auth", authRoutes);
 
 // Khusus Admin
@@ -64,22 +64,21 @@ app.use(
 
 // Admin dan Teknisi
 app.use("/api/maintenance-history", verifyToken, maintenanceHistoryRoutes);
-
 app.use("/api/maintenance-tasks", verifyToken, maintenanceTaskRoutes);
-
 app.use("/api/schedules", verifyToken, scheduleRoutes);
-
 app.use("/api/damage-reports", verifyToken, damageReportRoutes);
-
 app.use("/api/dashboard", verifyToken, dashboardRoutes);
-
 app.use("/api/equipments", verifyToken, equipmentRoutes);
-
 app.use("/api/categories", verifyToken, categoryRoutes);
 
-// Menjalankan server
-const PORT = process.env.PORT || 5000;
+// Menjalankan server secara lokal
+if (require.main === module) {
+  const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-  console.log(`Server berjalan di http://localhost:${PORT}`);
-});
+  app.listen(PORT, () => {
+    console.log(`Server berjalan di http://localhost:${PORT}`);
+  });
+}
+
+// Export Express untuk Vercel
+module.exports = app;
